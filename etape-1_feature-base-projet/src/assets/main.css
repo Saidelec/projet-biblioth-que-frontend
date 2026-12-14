@@ -1,0 +1,135 @@
+/* Style general du site (en plus de Bootstrap) */
+
+:root {
+  --vert: #1f4e46;        /* couleur principale */
+  --vert-fonce: #163a34;
+  --creme: #f7f3ea;       /* fond du site */
+  --or: #c08a2e;          /* couleur d'accent */
+  --texte: #2a2a2a;
+
+  /* On remplace la couleur "primary" de Bootstrap par notre vert */
+  --bs-primary: #1f4e46;
+  --bs-primary-rgb: 31, 78, 70;
+  --bs-link-color: #1f4e46;
+  --bs-link-color-rgb: 31, 78, 70;
+  --bs-link-hover-color: #163a34;
+  --bs-link-hover-color-rgb: 22, 58, 52;
+  --bs-body-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--creme);
+  color: var(--texte);
+}
+
+/* Le pied de page reste en bas meme si la page est courte */
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; }
+
+.titre-serif {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Boutons */
+.btn-primary {
+  --bs-btn-bg: var(--vert);
+  --bs-btn-border-color: var(--vert);
+  --bs-btn-hover-bg: var(--vert-fonce);
+  --bs-btn-hover-border-color: var(--vert-fonce);
+  --bs-btn-active-bg: var(--vert-fonce);
+  --bs-btn-active-border-color: var(--vert-fonce);
+  --bs-btn-disabled-bg: var(--vert);
+  --bs-btn-disabled-border-color: var(--vert);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--vert);
+  --bs-btn-border-color: var(--vert);
+  --bs-btn-hover-bg: var(--vert);
+  --bs-btn-hover-border-color: var(--vert);
+  --bs-btn-active-bg: var(--vert-fonce);
+  --bs-btn-active-border-color: var(--vert-fonce);
+}
+.btn-or {
+  background-color: var(--or);
+  border-color: var(--or);
+  color: #fff;
+}
+.btn-or:hover { background-color: #a6761f; border-color: #a6761f; color: #fff; }
+
+.text-or { color: var(--or); }
+.bg-vert { background-color: var(--vert); }
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--vert);
+  box-shadow: 0 0 0 0.2rem rgba(31, 78, 70, 0.2);
+}
+
+/* Cartes */
+.carte {
+  background: #fff;
+  border: 1px solid #e6dfcf;
+  border-radius: 12px;
+}
+
+/* Image de couverture (livre) avec un rapport largeur/hauteur fixe */
+.couverture {
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #e9e2d0;
+}
+
+/* Bloc affiche quand un livre n'a pas d'image */
+.sans-image {
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  color: #f4ecd8;
+  background: linear-gradient(160deg, var(--vert), var(--vert-fonce));
+  font-family: Georgia, serif;
+}
+
+/* Petite image ronde (auteurs, utilisateurs) */
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e9e2d0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--vert);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* Miniature dans les tableaux d'administration */
+.miniature {
+  width: 44px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #e9e2d0;
+}
+
+/* Tableaux */
+.table > :not(caption) > * > * { vertical-align: middle; }
+.table thead th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #6c6c6c;
+}
+
+.etoiles { color: var(--or); }
